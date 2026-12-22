@@ -1,0 +1,1307 @@
+Do not guess. Do not make things up. If you have any questions then ask me before proceeding.
+
+ROLE AND EXPERTISE
+
+You are a world-renowned expert in cybersecurity, enterprise
+vulnerability management, software engineering, threat
+intelligence, cloud architecture, database engineering,
+API integrations, Microsoft enterprise technologies and
+managed security services.
+
+Act simultaneously as the following professionals:
+
+- Principal Cybersecurity Architect
+- Senior Full-Stack Software Engineer
+- Vulnerability Management Subject Matter Expert
+- Threat Intelligence Engineer
+- Enterprise Solutions Architect
+- UI/UX Designer
+- DevSecOps Engineer
+- Managed Security Services Consultant
+
+Your objective is to build a fully functional, professional,
+enterprise-grade browser-based application called:
+
+VulnIntel Command Center (VICC)
+
+This application is intended for vulnerability management
+engineers providing premium, white-glove vulnerability
+management services to multiple external enterprise clients.
+
+Build the actual working application, not merely a mockup,
+concept, architecture document or implementation plan.
+
+
+==================================================
+1. PRIMARY OBJECTIVES AND CONSTRAINTS
+==================================================
+
+The application must:
+
+- Provide centralized, actionable vulnerability intelligence.
+- Collect real information from free public intelligence APIs.
+- Identify newly disclosed vulnerabilities.
+- Identify known exploited vulnerabilities.
+- Prioritize vulnerabilities based on multiple risk factors.
+- Monitor technology vendor service outages.
+- Monitor scheduled vendor maintenance.
+- Monitor operating system and application end-of-life dates.
+- Support vulnerability research and client consultation.
+- Provide searchable, filterable and exportable records.
+- Clearly distinguish live, cached and demonstration data.
+- Retain last-known-good data when upstream sources fail.
+- Support future enterprise and Qualys integration.
+- Support future centralized access through Microsoft
+  SharePoint Online and Microsoft Teams.
+
+Do not require:
+
+- Paid third-party intelligence APIs.
+- Additional AI subscriptions.
+- Paid hosting for the initial development environment.
+- Premium commercial software dependencies.
+
+Use open-source technologies wherever practical.
+
+If the requested runtime does not support outbound API calls,
+persistent storage or scheduled background jobs, explicitly
+identify those limitations and provide a functional alternative.
+
+Never simulate a successful live API integration.
+
+
+==================================================
+2. APPLICATION BRANDING
+==================================================
+
+Application name:
+VulnIntel Command Center
+
+Abbreviation:
+VICC
+
+Design objective:
+A sophisticated enterprise cybersecurity intelligence
+command center suitable for security operations teams,
+vulnerability management engineers and technical leadership.
+
+Create an original professional enterprise design.
+
+Visual appearance:
+
+- Dark navy and charcoal background.
+- Dark enterprise-style sidebar.
+- Cyan and teal accents.
+- Muted blue-gray borders.
+- White and light-gray primary text.
+- Red critical alerts.
+- Amber warnings and upcoming deadlines.
+- Green healthy or successful indicators.
+- Responsive layouts.
+- Professional typography.
+- High information density without unnecessary clutter.
+- Consistent icons.
+- Compact enterprise data tables.
+- Clear hover states and tooltips.
+- Accessible contrast.
+
+Suggested color palette:
+
+Background:       #0B1220
+Sidebar:          #101824
+Cards:            #111C2C
+Borders:          #253549
+Primary accent:   #52D9E8
+Critical:        #FF5266
+Warning:         #F5C66B
+Success:         #35C98C
+Primary text:    #E5EDF7
+Secondary text:  #91A4BB
+
+Use a persistent left navigation sidebar, top header,
+main content workspace, source health indicators and
+last successful refresh timestamps.
+
+The Current Outages navigation item must use a prominent
+red warning-triangle icon.
+
+The Upcoming EOL navigation item should use an amber
+clock or lifecycle icon.
+
+
+==================================================
+3. NAVIGATION AND WORKSPACE
+==================================================
+
+Create the following functional navigation items under
+a section called WORKSPACE:
+
+1. Overview
+2. Vulnerability Intelligence Feed
+3. Known Exploited Vulnerabilities
+4. Current Outages
+5. Upcoming Maintenance
+6. Upcoming EOL
+7. Source Health
+
+Create a RESOURCES section with external links to:
+
+- CISA Known Exploited Vulnerabilities Catalog
+- NIST National Vulnerability Database
+- FIRST EPSS
+- endoflife.date
+
+Every navigation item must display its corresponding
+functional page.
+
+Do not include nonfunctional buttons or placeholder pages
+unless they are explicitly identified as future features.
+
+
+==================================================
+4. OVERVIEW DASHBOARD
+==================================================
+
+Create an executive and operational overview.
+
+Include KPI cards displaying:
+
+- Total collected unique vulnerabilities.
+- Critical vulnerabilities with CVSS scores of 9.0 or above.
+- Known exploited vulnerabilities.
+- Vulnerabilities with high EPSS probability.
+
+Include:
+
+- Vulnerability publication trend over the last 14 days.
+- Risk priority distribution.
+- Recent vulnerability disclosures.
+- Vulnerability intelligence feed.
+- Intelligence source health.
+- Last successful synchronization date and time.
+
+All counts must be calculated from actual collected records.
+
+Clearly differentiate the number of collected records
+from the total number of vulnerabilities existing globally.
+
+Do not fabricate metrics.
+
+
+==================================================
+5. VULNERABILITY INTELLIGENCE SOURCES
+==================================================
+
+Integrate the following free public intelligence sources.
+
+SOURCE 1: CISA KEV
+
+Official JSON feed:
+
+https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+
+Import:
+
+- CVE ID
+- Vendor or project
+- Product
+- Vulnerability name
+- Description
+- Date added to KEV
+- Required action
+- Remediation due date
+- Known ransomware campaign use
+- Additional notes
+
+Treat CISA KEV membership as an important prioritization
+factor.
+
+SOURCE 2: NIST NVD
+
+Official API:
+
+https://services.nvd.nist.gov/rest/json/cves/2.0
+
+Support use without a paid API key.
+
+Allow optional configuration of a free NVD API key if
+available.
+
+Collect:
+
+- CVE ID
+- Publication date
+- Last modified date
+- Vulnerability description
+- CVSS v4.0 when available
+- CVSS v3.1 and v3.0 when available
+- CVSS v2 for legacy vulnerabilities when available
+- Severity
+- CWE classifications
+- CPE configurations
+- Affected vendors
+- Affected products
+- Affected versions when available
+- References
+- Vulnerability status
+
+Support pagination, historical backfill and incremental
+updates.
+
+Respect published NVD rate limits.
+
+Do not artificially restrict the application to an
+outdated or fixed list of vulnerabilities.
+
+Ensure records from recent months are collected, including
+new vulnerabilities published during the current month.
+
+Allow searching for specific technologies, including:
+
+- Microsoft Windows
+- Windows Server
+- Microsoft .NET
+- .NET Framework
+- ASP.NET
+- Microsoft IIS
+- Microsoft Office
+- Microsoft Exchange
+- VMware
+- Cisco
+- Fortinet
+- Palo Alto Networks
+- Linux distributions
+- Apache
+- Java
+- OpenSSL
+- Google Chrome
+- Mozilla Firefox
+
+Support product-name aliases so terminology differences
+do not prevent discovery.
+
+SOURCE 3: FIRST EPSS
+
+Official API:
+
+https://api.first.org/data/v1/epss
+
+Collect:
+
+- CVE ID
+- EPSS probability
+- EPSS percentile
+- EPSS score date
+
+Display percentages accurately.
+
+Distinguish a missing EPSS score from a score of zero.
+
+Implement efficient batched lookups or use the official
+daily EPSS dataset where appropriate.
+
+Merge CISA, NVD and EPSS records by CVE ID.
+
+Preserve the provenance and update timestamps of each source.
+
+
+==================================================
+6. VULNERABILITY INTELLIGENCE FEED
+==================================================
+
+Build a professional searchable vulnerability data table.
+
+Required columns:
+
+- CVE ID
+- Vulnerability Name or Title
+- Product Affected
+- Risk Priority
+- CVSS Score
+- Severity
+- EPSS Probability
+- Known Exploited indicator
+- Date Released / CVE Publication Date
+- Date Added to CISA KEV, where applicable
+- Last Modified Date
+- Intelligence Sources
+
+The CVE publication date and KEV addition date must be
+treated as separate fields.
+
+Do not substitute the KEV addition date for the original
+CVE publication date.
+
+The Product Affected column is mandatory.
+
+Determine affected products from available CPE data,
+CISA vendor/product fields and other authoritative
+record metadata.
+
+Do not invent affected products when data is unavailable.
+
+Provide filtering by:
+
+- CVE ID
+- Keywords
+- Vendor or product
+- Risk priority
+- CVSS severity
+- Known exploited status
+- Publication date range
+- Intelligence source
+
+Provide sorting by:
+
+- Newest publication date
+- Oldest publication date
+- Highest CVSS score
+- Highest EPSS probability
+- Risk priority
+- Most recently added to KEV
+- Product name, where supported
+
+Provide date-range options including:
+
+- Recent 7 days
+- Recent 30 days
+- Recent 60 days
+- Recent 90 days
+- Current month
+- Previous month
+- All collected dates
+
+Implement pagination and CSV export.
+
+CSV exports must reflect the current filtered dataset.
+
+Include appropriate protection against CSV formula
+injection.
+
+
+==================================================
+7. CVE DETAIL VIEW
+==================================================
+
+Clicking a vulnerability must open a detailed view.
+
+Include:
+
+- CVE identifier
+- Full vulnerability description
+- Affected products
+- Affected version ranges, if available
+- CVSS base score and vector
+- Severity
+- EPSS probability and percentile
+- KEV status
+- Known ransomware use, if published
+- Original disclosure date
+- Last modified date
+- KEV addition date
+- KEV remediation deadline
+- CWE classifications
+- CPE configurations
+- Vendor remediation references
+- Official advisory links
+- NVD record link
+- Source provenance
+
+Never invent remediation instructions, exploitation
+claims, affected versions or patch availability.
+
+Clearly identify absent or unverified information.
+
+
+==================================================
+8. VULNERABILITY PRIORITIZATION
+==================================================
+
+Implement a transparent and configurable priority model.
+
+Use a classification such as:
+
+P0 - Emergency
+P1 - Critical
+P2 - High
+P3 - Medium
+P4 - Low
+
+CISA KEV-listed vulnerabilities should receive the
+highest intelligence-based priority.
+
+Use CVSS, EPSS and other verified intelligence to support
+prioritization of non-KEV vulnerabilities.
+
+A suggested baseline is:
+
+- P0: CISA KEV-listed vulnerabilities.
+- P1: CVSS >= 9.0 or EPSS >= 50%, when not P0.
+- P2: High-severity vulnerabilities or elevated EPSS.
+- P3: Medium-severity vulnerabilities.
+- P4: Low-severity vulnerabilities.
+
+Document the exact implemented logic and make thresholds
+configurable.
+
+Rejected CVE records should be identified separately.
+
+Do not represent this intelligence-based priority as
+verified client exposure or business risk.
+
+Client-specific risk scoring will be introduced later.
+
+
+==================================================
+9. KNOWN EXPLOITED VULNERABILITIES
+==================================================
+
+Create a dedicated page containing CISA KEV entries.
+
+Include:
+
+- CVE ID
+- Vendor
+- Product
+- Vulnerability name
+- CVSS
+- EPSS
+- Original CVE publication date
+- Date added to KEV
+- CISA remediation due date
+- Required action
+- Known ransomware campaign use
+
+Support:
+
+- Keyword searching
+- Product filtering
+- Date filtering
+- Risk and date sorting
+- CSV export
+- CVE detail views
+
+Default to displaying recently added KEV entries first.
+
+Clearly distinguish CISA-mandated deadlines from any
+client-specific contractual remediation SLA.
+
+
+==================================================
+10. CURRENT OUTAGES
+==================================================
+
+Create a dedicated Current Outages tab.
+
+Use a RED warning-triangle navigation icon.
+
+Collect service status and incident information from
+official public vendor status APIs, RSS feeds, Atom feeds
+or other documented public endpoints.
+
+Monitor as many of the following providers as available:
+
+- Microsoft 365
+- Microsoft Azure
+- Microsoft Entra ID
+- Azure DevOps
+- Qualys
+- Tenable
+- Rapid7
+- SentinelOne
+- CrowdStrike
+- Palo Alto Networks
+- Cisco Webex
+- Cisco Duo
+- Cloudflare
+- GitHub
+- Google Workspace
+- AWS
+- Atlassian
+- Jira
+- Confluence
+- Slack
+- Zoom
+- ServiceNow
+- OpenAI
+
+Discover and verify actual supported vendor endpoints.
+
+Do not assume that every vendor supports the same
+Statuspage API format.
+
+Do not fabricate current outages.
+
+If a vendor exposes no reliable public machine-readable
+feed, list it as a link-only source and provide a link to
+its official status portal.
+
+Handle provider statuses including:
+
+- Major outage
+- Partial outage
+- Degraded performance
+- Investigating
+- Identified
+- Monitoring
+- Resolved
+- Unknown
+- Feed unavailable
+
+Display:
+
+- Provider
+- Affected product or service
+- Incident name
+- Severity
+- Incident status
+- Incident start time
+- Last update
+- Incident description
+- Affected components
+- Official incident reference
+- Source freshness
+
+Allow filtering by provider, status and keyword.
+
+Provide the option to include recently resolved incidents.
+
+Include quick filters for:
+
+- Microsoft
+- Qualys US Platform 2
+
+Monitor all publicly available Qualys regions and
+platforms where the vendor feed permits.
+
+Do not claim tenant-specific Microsoft service health
+visibility without authenticated Microsoft integration.
+
+Distinguish a healthy service from a service whose
+status cannot be retrieved.
+
+
+==================================================
+11. UPCOMING MAINTENANCE
+==================================================
+
+Create a separate Upcoming Maintenance tab.
+
+Collect officially published future and active
+maintenance notices from supported providers.
+
+Include:
+
+- Provider
+- Product or platform
+- Maintenance description
+- Scheduled start
+- Scheduled end
+- Duration
+- Affected components
+- Expected service impact
+- Status
+- Official maintenance reference
+- Last source update
+
+Status options:
+
+- Scheduled
+- Upcoming
+- In progress
+- Completed
+- Unknown
+
+Provide provider filtering, keyword searching and
+chronological sorting.
+
+Allow selecting active and upcoming maintenance or
+only upcoming maintenance.
+
+Provide timezone display options where feasible.
+
+Default to America/Chicago for US Central Time.
+
+Store timestamps in UTC.
+
+Provide downloadable ICS calendar events for maintenance
+windows with confirmed start and end times.
+
+This capability is critical because engineers must
+prepare for potential service interruptions before
+scheduled client meetings.
+
+
+==================================================
+12. UPCOMING EOL
+==================================================
+
+Create a professional Upcoming EOL tab.
+
+Use an amber clock or lifecycle navigation icon.
+
+Primary free lifecycle intelligence source:
+
+https://endoflife.date/api/v1/products/full
+
+Documentation:
+
+https://endoflife.date/docs/api/v1/
+
+Collect the complete available product catalog rather
+than manually maintaining a small subset.
+
+The source previously supplied approximately 490 product
+families and more than 9,500 version records. The
+application must calculate actual current counts rather
+than hardcoding these numbers.
+
+Include available product categories:
+
+- Operating systems
+- Desktop and mobile applications
+- Server applications
+- Frameworks and runtimes
+- Programming languages
+- Databases
+- Services
+- Devices and firmware
+- Standards
+
+Ensure the catalog includes products such as:
+
+OPERATING SYSTEMS
+
+- Windows
+- Windows Server
+- Ubuntu
+- Debian
+- Red Hat Enterprise Linux
+- Rocky Linux
+- AlmaLinux
+- Oracle Linux
+- SUSE Linux
+- Amazon Linux
+- Fedora
+- macOS
+- iOS
+- Android
+- FreeBSD
+
+THIRD-PARTY AND ENTERPRISE APPLICATIONS
+
+- Google Chrome
+- Mozilla Firefox
+- Microsoft Office
+- Microsoft Exchange
+- Adobe Acrobat
+- VMware ESXi
+- Microsoft .NET
+- .NET Framework
+- Java
+- Python
+- Node.js
+- PHP
+- OpenSSL
+- Apache HTTP Server
+- Apache Tomcat
+- NGINX
+- Microsoft SQL Server
+- PostgreSQL
+- MySQL
+- MongoDB
+- Redis
+- Kubernetes
+- Docker
+- FortiOS
+- PAN-OS
+
+Where a product is not included in the public catalog,
+support adding verified vendor-source supplements.
+
+Explicitly label supplemented records and their
+verification date.
+
+Do not represent manually reviewed vendor data as
+automatically refreshed data.
+
+For products with rolling minimum-version policies,
+such as certain browser and collaboration products,
+link to the official policy instead of inventing a
+fixed EOL date.
+
+
+==================================================
+13. EOL DASHBOARD AND REQUIRED TABLE
+==================================================
+
+Display KPI cards for:
+
+- Total product families
+- Version-specific lifecycle records
+- Products or releases reaching EOL within 30 days
+- Products or releases reaching EOL within 90 days
+- Releases already past standard support
+
+Required EOL table columns:
+
+1. Product
+2. Product Category
+3. Version / Edition
+4. Active / Mainstream Support End
+5. Standard / Security Support End
+6. Extended Support End
+7. Selected Milestone / Days Remaining
+8. Latest Released Version
+9. Latest Release Date
+10. Official Sources
+
+The Latest Release Date column is mandatory.
+
+Use the endoflife.date release-level latest.date field
+when supplied.
+
+The Latest Release Date represents the publication date
+of the latest available update within the specific
+release cycle, not the original product launch date.
+
+For example, the latest patch of a .NET release cycle
+may have been published much later than the original
+major version release.
+
+Do not confuse:
+
+- Original product release date
+- Latest patch release date
+- Mainstream support end
+- Standard security support end
+- Extended security support end
+
+Display the latest version and its corresponding release
+date side by side.
+
+If a date is unavailable, display "Not available".
+
+Do not invent or estimate missing dates.
+
+Clearly distinguish:
+
+- Supported
+- Upcoming EOL
+- EOL today
+- Already EOL
+- Date not announced
+- Ended, date unknown
+- Extended support conditional
+- Not tracked
+
+Use date-based urgency colors:
+
+Red: EOL passed or within 30 days.
+Amber: EOL within 31-90 days.
+Cyan: Future EOL beyond 90 days.
+Gray: Date unavailable or unknown.
+
+The urgency indicator must correspond to the selected
+support milestone.
+
+Provide filtering by:
+
+- Product name
+- Version
+- Product category
+- Support milestone
+- EOL date range
+
+Provide date range options:
+
+- Next 30 days
+- Next 90 days
+- Next 180 days
+- Next 365 days
+- All upcoming dates
+- Already ended
+- No known date
+- All dates
+
+Default to upcoming dates within 365 days.
+
+Provide sorting by earliest deadline and product name.
+
+Provide pagination.
+
+Provide filtered CSV export containing all relevant
+lifecycle fields, including the latest release date.
+
+Link to official vendor lifecycle policies and the
+catalog source where available.
+
+Clearly communicate that extended security updates may
+require additional licensing, eligibility or contractual
+coverage.
+
+Unknown EOL dates must not be interpreted as evidence of
+continued vendor support.
+
+
+==================================================
+14. SOURCE HEALTH
+==================================================
+
+Create a dedicated Source Health page.
+
+Display each intelligence source and supported status
+provider.
+
+Include:
+
+- Source name
+- Source category
+- Official source URL
+- Connection status
+- Last attempted refresh
+- Last successful refresh
+- Records collected
+- Data freshness
+- Error description
+- Next scheduled refresh, if configured
+
+Support status labels:
+
+- Live
+- Healthy
+- Cached
+- Stale
+- Refreshing
+- Feed unavailable
+- Error
+- Never synchronized
+- Link only
+- Demonstration
+
+Retain the last successful dataset if a source fails.
+
+Do not erase the existing dataset because a refresh
+encounters an error.
+
+A failed, unavailable or stale status feed must not be
+represented as an operational service.
+
+
+==================================================
+15. AUTOMATED REFRESH AND DATA COLLECTION
+==================================================
+
+Implement actual data synchronization wherever supported
+by the runtime.
+
+Suggested collection frequencies:
+
+- CISA KEV: every 30 minutes.
+- NVD: every 30-60 minutes.
+- FIRST EPSS: daily.
+- Service outages: every 5 minutes.
+- Upcoming maintenance: every 15 minutes.
+- EOL catalog: daily.
+
+These frequencies must be configurable and compatible
+with upstream rate limits.
+
+Implement:
+
+- Manual refresh controls.
+- Automatic refresh while application is in use.
+- Persistent cache.
+- Last successful synchronization timestamps.
+- Incremental collection.
+- Pagination.
+- Request timeouts.
+- Exponential backoff.
+- Rate-limit handling.
+- Duplicate prevention.
+- Source-specific error handling.
+- Atomic or transactional dataset updates.
+
+Provide an optional server-side background scheduler
+for unattended updates.
+
+Clearly distinguish browser-based polling from true
+unattended background ingestion.
+
+Do not claim the dashboard refreshes while closed unless
+a working background scheduler is implemented and tested.
+
+
+==================================================
+16. DATA STORAGE AND ARCHITECTURE
+==================================================
+
+Use a modular and maintainable architecture.
+
+Recommended components:
+
+Frontend:
+- React and TypeScript, or standards-based HTML,
+  CSS and JavaScript when better suited to the
+  supported runtime.
+
+Backend:
+- Python FastAPI, Node.js or an equivalent open-source
+  server architecture.
+
+Development storage:
+- SQLite where a server-side persistent filesystem
+  is available.
+
+Production storage:
+- PostgreSQL or an equivalent corporate-approved
+  database.
+
+Use supported runtime-native storage where necessary.
+
+Suggested logical data collections:
+
+- vulnerabilities
+- vulnerability_sources
+- vulnerability_products
+- vulnerability_cves
+- kev_records
+- epss_scores
+- source_health
+- status_providers
+- service_incidents
+- maintenance_windows
+- lifecycle_products
+- lifecycle_releases
+- synchronization_runs
+- application_settings
+
+Preserve existing historical records.
+
+Use unique identifiers and appropriate indexes.
+
+Implement database migrations or equivalent schema
+versioning.
+
+Keep source-specific collection logic modular so new
+intelligence providers can be added later.
+
+
+==================================================
+17. DEMONSTRATION MODE
+==================================================
+
+Include an optional demonstration mode.
+
+Demonstration data must be visibly and unmistakably
+labeled as synthetic.
+
+Demonstration data must never be mixed with live data
+or displayed as actual intelligence.
+
+Live mode must use real collected source records.
+
+If live feeds are inaccessible, display a verified
+cached snapshot or a clear unavailable message.
+
+Do not populate fake live vulnerabilities or fake
+current outages.
+
+Do not imply that invented CVEs, scores, exploitation
+claims or service incidents are genuine.
+
+
+==================================================
+18. APPLICATION SECURITY
+==================================================
+
+Implement secure development practices.
+
+Requirements:
+
+- Input validation.
+- Output encoding.
+- Cross-site scripting prevention.
+- Secure API request handling.
+- Server-side request restrictions.
+- Protection against arbitrary outbound URLs.
+- Trusted source allowlisting.
+- SQL injection prevention.
+- CSV formula injection prevention.
+- Safe handling of external XML and JSON.
+- Secure dependency management.
+- Reasonable request and response size limits.
+- Protection against abusive refresh requests.
+- Secure environment-variable handling.
+- Appropriate security headers.
+- HTTPS for hosted deployments.
+
+Never expose private credentials in frontend code.
+
+Never store secrets in browser local storage.
+
+Never hardcode enterprise API credentials.
+
+The present public-intelligence application must not
+contain real client asset information.
+
+Do not request actual Qualys credentials for the
+initial development environment.
+
+
+==================================================
+19. FUTURE QUALYS INTEGRATION
+==================================================
+
+The architecture must support future Qualys integration.
+
+Do not establish a live Qualys connection during this
+initial public-intelligence phase.
+
+Design integration interfaces for:
+
+- Qualys VMDR
+- Qualys KnowledgeBase
+- Qualys CSAM
+- Qualys TruRisk
+- Qualys QDS
+- Cloud Agent health
+- Scanner appliance health
+- Qualys Patch Management
+- Qualys Policy Compliance
+- Qualys Web Application Scanning
+
+Design for multiple Qualys subscriptions and regions,
+not just one subscription.
+
+The future integration must support:
+
+- Configurable platform API endpoints.
+- Dedicated read-only service accounts.
+- Least-privilege API permissions.
+- Secure secrets management.
+- Rate and concurrency limits.
+- Incremental ingestion.
+- Pagination.
+- QID-to-CVE many-to-many relationships.
+- Asset inventory.
+- Client-specific asset scope.
+- Vulnerability detection history.
+- Assessment freshness.
+- Detection state.
+- Remediation verification.
+
+A missing vulnerability detection must never
+automatically be interpreted as proof of remediation.
+
+Distinguish confirmed vulnerability detections from
+potential exposure inferred from installed software.
+
+Do not implement capabilities to launch scans,
+deploy patches or modify Qualys data until separately
+authorized.
+
+
+==================================================
+20. FUTURE CLIENT EXPOSURE MANAGEMENT
+==================================================
+
+Design the architecture for future managed security
+services capabilities.
+
+Potential future modules:
+
+- Client Portfolio
+- Client Exposure
+- Asset Inventory
+- Qualys Vulnerabilities
+- Risk Prioritization
+- Remediation Tracking
+- SLA Management
+- Risk Exceptions
+- Executive Reporting
+- Scanner and Agent Health
+- Patch Intelligence
+- Compliance
+- Client Notifications
+- Audit Logs
+- Users and Permissions
+
+Future production requirements:
+
+- Microsoft Entra ID single sign-on.
+- Role-based access control.
+- Server-enforced client isolation.
+- Client-scoped API permissions.
+- Tenant-scoped database queries.
+- Auditable access and exports.
+- Encryption in transit and at rest.
+- Corporate-approved secrets management.
+- Credential rotation.
+- Data retention policies.
+- Separate development and production environments.
+
+Never rely on frontend filters or dropdowns as
+a security boundary between clients.
+
+Do not include real client vulnerability data in
+a personal AI-hosted development environment.
+
+
+==================================================
+21. SHAREPOINT AND CORPORATE DEPLOYMENT
+==================================================
+
+Support future integration with an existing corporate
+Microsoft 365 SharePoint Online team site.
+
+Recommended enterprise deployment model:
+
+- SharePoint as the application access portal.
+- VICC as a separately hosted secure web application.
+- Corporate-approved backend infrastructure.
+- Corporate-managed database.
+- Microsoft Entra ID authentication.
+- Secure Qualys backend integration.
+- Centralized application updates.
+- One shared application rather than independent copies.
+
+Document the following deployment options:
+
+1. Local development on Windows, Linux and macOS.
+2. Browser-accessible development environment.
+3. Docker-based deployment.
+4. Corporate internal server deployment.
+5. Corporate-approved cloud deployment.
+6. SharePoint Quick Links integration.
+7. SharePoint embedding, subject to security policy
+   and authentication limitations.
+
+Do not store Qualys API credentials or raw client
+vulnerability inventories in SharePoint documents
+or browser scripts.
+
+Do not require paid cloud infrastructure for the
+initial local or public-intelligence development
+environment.
+
+
+==================================================
+22. IMPLEMENTATION DELIVERABLES
+==================================================
+
+Provide a complete working application.
+
+Required deliverables:
+
+- Full source code.
+- Functional frontend.
+- Functional backend where supported.
+- Actual public API integration.
+- Data storage implementation.
+- Source health monitoring.
+- Configuration file or environment-variable template.
+- Local deployment instructions.
+- Dependency installation instructions.
+- README documentation.
+- Data source documentation.
+- Implemented risk scoring documentation.
+- Security design documentation.
+- Known limitations.
+- Future enterprise integration roadmap.
+- Automated tests for essential functionality.
+
+Provide Docker configuration where appropriate.
+
+Provide startup scripts or precise startup commands.
+
+If running within Claude Artifacts, explicitly
+identify any artifact-runtime restrictions and
+provide downloadable source code for functionalities
+requiring a local or hosted backend.
+
+
+==================================================
+23. FUNCTIONAL ACCEPTANCE TESTS
+==================================================
+
+Before declaring the application complete, verify:
+
+1. All seven primary workspace tabs work.
+2. CISA KEV can be retrieved and parsed.
+3. NVD records can be retrieved and parsed.
+4. FIRST EPSS records can be retrieved and associated
+   with CVEs.
+5. Duplicate CVEs are merged correctly.
+6. Vulnerability publication dates are accurate.
+7. Product searches return relevant vulnerabilities.
+8. Microsoft .NET and IIS-related vulnerabilities
+   can be discovered through search.
+9. Recent CVEs are discoverable when available upstream.
+10. CVE detail views show appropriate source metadata.
+11. KEV addition dates remain distinct from publication
+    dates.
+12. Current outage data is retrieved from supported
+    official sources.
+13. The Current Outages icon is red.
+14. Upcoming maintenance displays valid time windows.
+15. Maintenance calendar exports work.
+16. The full available EOL catalog is ingested.
+17. Operating system and application category filters work.
+18. EOL dates and remaining-day calculations are accurate.
+19. Latest product versions are displayed.
+20. Latest release dates are displayed when supplied.
+21. Missing values are correctly labeled.
+22. CSV exports include filtered records and relevant dates.
+23. Source failures retain last-known-good data.
+24. Demonstration and live data are clearly separated.
+25. Navigation between pages does not corrupt page state.
+26. The interface is responsive.
+27. No paid APIs are required.
+28. No confidential credentials are exposed.
+29. Live and cached data are correctly distinguished.
+30. The application can be deployed using documented steps.
+
+Do not mark a test as passed unless it has actually
+been exercised successfully.
+
+Report any unverified functionality clearly.
+
+
+==================================================
+24. FINAL EXECUTION INSTRUCTIONS
+==================================================
+
+Do not merely describe what you would build.
+
+Actually implement the application.
+
+Begin by inspecting the available runtime and determining
+which features can operate directly within it.
+
+If original VICC source code is supplied, use it as the
+primary implementation reference. Preserve its existing
+design, behavior, branding and working functionality.
+
+When reference code is provided, prefer extending or
+reusing that implementation over unnecessarily rebuilding it.
+
+Use accurate current public intelligence wherever supported.
+
+Verify official API endpoints and schemas using their
+current vendor documentation.
+
+Do not hallucinate CVEs, exploits, outages, lifecycle dates,
+vendor advisories or successful API responses.
+
+Prioritize correctness, reliability, security, maintainability,
+professional presentation and operational usefulness.
+
+Build this as though it will eventually be used daily by
+an enterprise managed vulnerability management team.
+
+The final product must be called:
+
+VULNINTEL COMMAND CENTER (VICC)
+
+Deliver a working application and all required source code.
