@@ -1,4 +1,4 @@
-Do not guess. Do not make things up. If you have any questions then ask me before proceeding.
+Do not guess. Do not make things up. Do not assume. If you ever have any questions then ask me before proceeding.
 
 ROLE AND EXPERTISE
 
@@ -1267,9 +1267,366 @@ been exercised successfully.
 
 Report any unverified functionality clearly.
 
+==================================================
+24. ADDITIONAL RESOURCE LINK
+==================================================
+
+Implement the following additional enhancements to VulnIntel Command Center (VICC).
+Preserve all existing functionality, architecture, styling, branding, navigation and previously implemented intelligence integrations. Do not remove, replace or degrade existing capabilities.
+
+Add the following external link under the existing RESOURCES section in the left-hand navigation sidebar:
+
+Display name: All MS Portals  
+URL: https://msportals.io
+
+Open the link in a new browser tab and preserve the existing resource link styling.
 
 ==================================================
-24. FINAL EXECUTION INSTRUCTIONS
+25. BLOG POSTS AND EMERGING THREAT INTELLIGENCE
+==================================================
+
+Create a new functional navigation item under WORKSPACE called "Blog Posts".
+
+Use a professional newspaper or article icon consistent with the existing dark enterprise cybersecurity interface.
+
+The purpose of this page is to provide vulnerability management engineers with centralized awareness of emerging cybersecurity issues that may not yet appear in traditional vulnerability databases.
+
+The page must aggregate:
+
+- Newly disclosed vulnerabilities
+- Zero-day vulnerability announcements
+- Active exploitation reports
+- Emerging cybersecurity threats
+- Ransomware activity
+- Security research
+- Data breach announcements
+- Vendor security advisories
+- Patch announcements
+- Security mitigation guidance
+- Significant cybersecurity industry developments
+
+Keep blog and news intelligence separate from verified CVE records, confirmed exploitation evidence and client-specific exposure information.
+
+1. REQUIRED INTELLIGENCE SOURCES
+
+Integrate the following public RSS or Atom feeds.
+
+BleepingComputer:
+https://www.bleepingcomputer.com/feed/
+
+Dark Reading:
+https://www.darkreading.com/rss.xml
+
+Darknet:
+https://www.darknet.org.uk/feed/
+
+The Hacker News:
+https://feeds.feedburner.com/TheHackersNews
+
+Krebs on Security:
+https://krebsonsecurity.com/feed/
+
+SecurityWeek:
+https://www.securityweek.com/feed/
+
+The Record:
+https://therecord.media/feed
+
+SANS Internet Storm Center:
+https://isc.sans.edu/rssfeed.xml
+
+Qualys Blog:
+https://blog.qualys.com/feed
+
+Microsoft Security Blog:
+https://www.microsoft.com/en-us/security/blog/feed/
+
+CISA Cybersecurity Advisories:
+https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml
+
+Verify each endpoint before claiming successful integration.
+
+If a publisher changes its feed URL, identify the current official endpoint where possible.
+
+Architect the source configuration so additional RSS and Atom feeds can easily be added in the future.
+
+Do not use paid RSS aggregation services or untrusted public CORS proxies.
+
+2. BLOG POSTS DASHBOARD
+
+Create four KPI cards at the top of the page:
+
+- Retained Articles
+- Articles Published Within the Last 7 Days
+- Articles Mentioning CVEs
+- Publisher Source Coverage
+
+Calculate all metrics dynamically from collected intelligence.
+
+Display the number of successfully refreshed sources compared with the total configured sources.
+
+Do not hardcode article counts or source health results.
+
+3. ARTICLE DISPLAY
+
+Display collected articles in a professional, compact, chronologically sorted intelligence feed.
+
+Each article must include:
+
+- Publisher name
+- Article headline
+- Publication date and time
+- Intelligence category
+- Source type
+- Associated CVE identifiers, where available
+- Source freshness indicator
+- Direct link to the original article
+
+Default to displaying the most recently published articles first.
+
+Use the publisher-provided publication timestamp rather than the date the dashboard collected the article.
+
+Store timestamps in UTC and display them in America/Chicago Central Time by default.
+
+Do not reproduce complete copyrighted articles. Display headlines, relevant metadata and links to original publications.
+
+4. INTELLIGENCE CLASSIFICATION
+
+Automatically categorize articles using available headline and feed metadata.
+
+Required categories:
+
+- Vulnerabilities
+- Threat Activity
+- Breaches
+- Research & Other
+
+Required source types:
+
+- News
+- Research
+- Official Advisory
+
+Use the existing VICC color scheme.
+
+Suggested visual classification:
+
+- Vulnerabilities: Amber
+- Threat Activity: Red
+- Breaches: Red
+- Research & Other: Cyan
+- Cached or unavailable: Gray
+
+These classifications represent article topics, not verified vulnerability severity or exploitability.
+
+Never automatically classify an article as evidence of active exploitation simply because it references an exploit or zero-day.
+
+5. SEARCH, FILTERING AND SORTING
+
+Provide functional filters for:
+
+- Keywords
+- CVE identifiers
+- Publisher
+- Intelligence category
+- Source type
+- Publication date
+
+Publication date filters must include:
+
+- Past 24 hours
+- Past 7 days
+- Past 30 days
+- All retained articles
+
+Default to the past 30 days.
+
+Provide pagination with approximately 25 articles per page.
+
+Support searches for technologies and topics such as:
+
+- Microsoft
+- .NET
+- IIS
+- Windows Server
+- Fortinet
+- Cisco
+- VMware
+- Qualys
+- Zero-day
+- Ransomware
+- Remote code execution
+- Privilege escalation
+- Security updates
+- CVE identifiers
+
+Ensure filters can be combined.
+
+6. CVE DETECTION AND CORRELATION
+
+Identify CVE identifiers in article headlines and available feed metadata.
+
+Use an appropriate CVE identifier pattern, such as:
+
+CVE-[four-digit year]-[four or more digits]
+
+Display detected CVE identifiers as clickable tags within each article.
+
+When a user selects a CVE tag:
+
+1. Navigate to the existing VICC Vulnerability Intelligence Feed.
+2. Clear conflicting vulnerability filters.
+3. Search for the selected CVE identifier.
+4. Select all collected publication dates.
+5. Display matching vulnerability intelligence.
+
+If the CVE has not yet been collected, display an appropriate unavailable message rather than fabricating a record.
+
+Do not automatically create confirmed vulnerability records from blog articles.
+
+7. BLOG FEED COLLECTION AND REFRESH
+
+Integrate the collection process into the existing VICC architecture.
+
+Support:
+
+- RSS 2.0 parsing
+- Atom feed parsing
+- XML entity decoding
+- CDATA processing
+- Publication date normalization
+- Duplicate prevention
+- URL normalization
+- Request timeouts
+- Source-specific error handling
+- Response size limits
+- Last-known-good data retention
+
+Implement a manual "Refresh Blog Posts" button.
+
+Automatically refresh publisher feeds every 15 minutes while the Blog Posts page is open, where technically supported.
+
+Retain up to 100 recent article records per publisher.
+
+Persist successfully collected intelligence using the application's existing storage architecture.
+
+If the application is a standalone HTML implementation:
+
+- Attempt direct browser-based feed retrieval where CORS policies permit.
+- Retain previously collected intelligence.
+- Include blog articles in the existing JSON import and export features.
+- Include blog articles in the Save Updated Dashboard functionality.
+- Support future Power Automate-generated intelligence imports.
+- Do not claim unattended refreshes while the browser is closed.
+
+Never fabricate feed content or successful refresh results.
+
+8. PUBLISHER SOURCE HEALTH
+
+Add a dedicated Publisher Feed Health section to the bottom of the Blog Posts page.
+
+Display:
+
+- Publisher name
+- Source type
+- Feed status
+- Last successful refresh
+- Last attempted refresh
+- Number of collected entries
+- Error message, where applicable
+- Publisher website link
+
+Support the following states:
+
+- Live
+- Cached
+- Stale
+- Unavailable
+- Refreshing
+- Never synchronized
+
+When a feed becomes unavailable, retain previously collected articles and clearly identify them as cached.
+
+An unavailable publisher must never be interpreted as indicating that no new cybersecurity issues exist.
+
+9. CSV AND DATA EXPORT
+
+Add an "Export Filtered CSV" button to the Blog Posts page.
+
+Export the currently filtered dataset with the following fields:
+
+- Publisher
+- Source Type
+- Intelligence Category
+- Article Headline
+- Publication Date UTC
+- Associated CVE Identifiers
+- Original Article URL
+- Source Health Status
+
+Prevent CSV formula injection.
+
+Where supported, include blog intelligence in existing JSON import/export and persistent data storage capabilities.
+
+10. FUTURE POWER AUTOMATE COMPATIBILITY
+
+Design the blog intelligence data model to support future ingestion from Microsoft Power Automate.
+
+A future Power Automate RSS collector should be able to retrieve publisher feeds, normalize article metadata, save compatible intelligence records to SharePoint and provide notifications to the vulnerability management team's email alias.
+
+Document the JSON schema required to import those records.
+
+Do not require Power Automate Premium or additional subscriptions for this initial implementation.
+
+11. SECURITY AND INTELLIGENCE INTEGRITY
+
+Implement the following safeguards:
+
+- Treat all external feed content as untrusted.
+- Sanitize article titles and metadata.
+- Prevent cross-site scripting.
+- Do not execute embedded article scripts or HTML.
+- Validate external article URLs.
+- Restrict feed retrieval to configured trusted sources.
+- Prevent arbitrary URL-based server requests.
+- Do not embed third-party tracking scripts.
+- Do not bypass browser or corporate security controls.
+- Clearly distinguish news reporting from official vendor guidance.
+
+Provide the following notice within the Blog Posts page and keep it in a highlighted and/or in a noticable banner so users are aware:
+
+"Blog posts and news reports are supplementary cybersecurity intelligence. CVE mentions and automated topic classifications do not establish confirmed exploitation, vulnerability severity or client exposure. Verify relevant claims against authoritative sources before initiating client notifications."
+
+12. ACCEPTANCE TESTING
+
+Before declaring the enhancement complete, verify:
+
+1. The All MS Portals resource link works.
+2. The Blog Posts navigation item works.
+3. Supported RSS and Atom feeds are successfully parsed.
+4. Article publication timestamps are accurately displayed.
+5. Articles are sorted by publication date.
+6. Publisher and category filters work.
+7. Keyword and CVE searches work.
+8. Clickable CVE tags navigate to the vulnerability feed.
+9. CSV exports work.
+10. Duplicate articles are handled appropriately.
+11. Failed feeds retain last-known-good data.
+12. Cached articles are visibly identified.
+13. Source health indicators accurately reflect feed availability.
+14. Manual refresh works where supported.
+15. Existing VICC workspace tabs remain functional.
+16. No additional paid APIs or subscriptions are required.
+17. Existing standalone HTML import and export capabilities remain functional, if applicable.
+
+Actually implement these enhancements into the existing VICC application.
+
+Do not merely provide a mockup, implementation proposal or code snippets.
+
+Provide the updated working application and relevant documentation. Clearly report any runtime restrictions or functionality that could not be verified.
+
+==================================================
+26. FINAL EXECUTION INSTRUCTIONS
 ==================================================
 
 Do not merely describe what you would build.
